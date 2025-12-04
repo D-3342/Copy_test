@@ -14,14 +14,14 @@ def get(array, index, default=None):
     return default
 
 
-def my_slice(coll, start=None, end=None):
+def my_slice(coll, start=0, end=None):
     """
     Возвращает новый массив, содержащий копию части исходного массива.
     :param coll: исходный список.
     :param start: индекс, по которому начинается извлечение. Если индекс отрицательный,
-    start указывает смещение от конца списка. По умолчанию равен нулю.
+                  start указывает смещение от конца списка. По умолчанию равен нулю.
     :param end: индекс, по которому заканчивается извлечение (не включая элемент с индексом end).
-    Если индекс отрицательный, end указывает смещение от конца списка. По умолчанию равен длине исходного списка.
+                 Если индекс отрицательный, end указывает смещение от конца списка. По умолчанию равен длине исходного списка.
     :return: массив элементов
     """
 
@@ -30,14 +30,20 @@ def my_slice(coll, start=None, end=None):
     if length == 0:
         return []
 
+    # Нормализуем начальное значение
     if start is None:
         normalized_start = 0
-    else:
+    elif start >= 0 and start < length:
         normalized_start = start
+    else:
+        normalized_start = max(start + length, 0)
 
+    # Нормализуем конечное значение
     if end is None or end > length:
         normalized_end = length
-    else:
+    elif end >= 0 and end <= length:
         normalized_end = end
+    else:
+        normalized_end = max(end + length, 0)
 
     return coll[normalized_start:normalized_end]
